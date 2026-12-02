@@ -11,3 +11,4 @@
 
 - Admin access is granted only via the user_roles table and checked server-side with has_role before any admin-client query; why: roles must never be client-controlled.
 - Document ingestion uses request-scoped server handlers and browser-side PDF text extraction; why: AI credentials and elevated database access must stay server-side.
+- The site translation route streams its existing model through the AI Gateway SDK; why: translation updates can arrive incrementally while gateway credentials remain server-side.
