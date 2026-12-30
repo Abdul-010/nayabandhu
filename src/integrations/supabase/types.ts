@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -49,6 +50,7 @@ export type Database = {
           id: string
           source_id: string
         }
+        ComputedFields: never
         Insert: {
           chunk_index: number
           content: string
@@ -81,6 +83,7 @@ export type Database = {
           status_code: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           safe_message?: string | null
@@ -107,6 +110,7 @@ export type Database = {
           kind: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           chunk_count?: number
           content: string
@@ -132,16 +136,17 @@ export type Database = {
           conversation_id: string
           created_at: string
           id: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           sdk_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           created_at?: string
           id?: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           sdk_id?: string | null
           user_id: string
@@ -150,7 +155,7 @@ export type Database = {
           conversation_id?: string
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           sdk_id?: string | null
           user_id?: string
@@ -171,6 +176,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -188,7 +194,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      has_knowledge_sources: { Args: never; Returns: boolean }
+      has_knowledge_sources: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
