@@ -150,11 +150,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         } catch {
           return;
         }
-        if (!isRecord(parsed) || typeof parsed["index"] !== "number" || typeof parsed["translation"] !== "string") return;
-        const source = strings[parsed["index"]];
-        if (!source || !parsed["translation"]) return;
-        received[source] = parsed["translation"];
-        setDict((prev) => ({ ...prev, [source]: parsed["translation"] as string }));
+        if (!isRecord(parsed)) return;
+        const translationIndex = parsed["index"];
+        const translation = parsed["translation"];
+        if (typeof translationIndex !== "number" || typeof translation !== "string" || !translation) return;
+        const source = strings[translationIndex];
+        if (!source) return;
+        received[source] = translation;
+        setDict((prev) => ({ ...prev, [source]: translation }));
       };
       for (;;) {
         const { done, value } = await reader.read();

@@ -80,6 +80,7 @@ export const Route = createFileRoute("/api/translate")({
         try {
           const stream = await streamResponse({
             model: "openai/gpt-6-astra",
+            reasoning: { effort: "low" },
             instructions: `Translate each website UI string into natural, simple ${language} in its native script. Preserve the order and meaning. Keep numbers, phone numbers, "Nayabandhu", and legal citations such as Article 22, BNSS, and RTI recognisable.`,
             input: JSON.stringify(strings),
             text: {
